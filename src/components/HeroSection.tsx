@@ -8,7 +8,7 @@ const socialLinks = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/InfamousFreak' },
   { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/akasmarak14/' },
   { name: 'LeetCode', icon: Code2, url: 'https://leetcode.com/u/csmarak141/' },
-  { name: 'Resume', icon: FileCode2, url: ' https://drive.google.com/file/d/1_8dlHa1aPL7a0cz3HVdtM5N-WamRW1E5/view?usp=sharing' },
+  { name: 'Resume', icon: FileCode2, url: 'https://drive.google.com/file/d/1447E69lISi2P7nBMQPA1p5lB1YWLGa_-/view?usp=sharing' },
 ];
 
 const HeroSection = () => {
@@ -84,7 +84,7 @@ const HeroSection = () => {
         >
           <div className="p-4 border border-border bg-transparent backdrop-blur-sm">
             <p className="text-sm text-foreground leading-relaxed mb-3">
-              Actively looking for summer internships. Let's connect and build something amazing together.
+              Actively looking for SDE / AI internships and roles. Let's connect and build something amazing together.
             </p>
             <a 
               href="mailto:smkchoudhury@yahoo.com" 

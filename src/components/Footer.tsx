@@ -32,7 +32,7 @@ const Footer = () => {
                 { name: 'GitHub', url: 'https://github.com/InfamousFreak/' },
                 { name: 'LinkedIn', url: 'https://www.linkedin.com/in/smarak-choudhury-423b39280/' },
                 { name: 'Twitter', url: '#' },
-                { name: 'Resume', url: 'https://drive.google.com/file/d/1_8dlHa1aPL7a0cz3HVdtM5N-WamRW1E5/view?usp=sharing'}
+                { name: 'Resume', url: 'https://drive.google.com/file/d/1447E69lISi2P7nBMQPA1p5lB1YWLGa_-/view?usp=sharing'}
               ].map((link) => (
                 <a 
                   key={link.name}
