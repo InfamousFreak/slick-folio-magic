@@ -8,7 +8,7 @@ const socialLinks = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/InfamousFreak' },
   { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/akasmarak14/' },
   { name: 'LeetCode', icon: Code2, url: 'https://leetcode.com/u/csmarak141/' },
-  { name: 'Resume', icon: FileCode2, url: 'https://drive.google.com/file/d/1447E69lISi2P7nBMQPA1p5lB1YWLGa_-/view?usp=sharing' },
+  { name: 'Resume', icon: FileCode2, url: 'https://drive.google.com/file/d/1HU-LTcGM5qGKgWa5Ji_eeemD1GgF5XQJ/view?usp=sharing' },
 ];
 
 const HeroSection = () => {
