@@ -43,13 +43,38 @@ interface WorkItem {
   tech: string;
   year: string;
   url?: string;
+  highlights?: string[];
 }
 
 const workItems: WorkItem[] = [
   { id: 1, role: 'FullStack/AI Intern', company: 'LogicBoots', description: 'Building AI products in healthcare', tech: 'FastAPI, Next.js, Flutter, Docker, Postgres', year: 'Aug 2025 – Jan 2026' },
   { id: 2, role: 'Backend Intern', company: 'Remote Physios', description: 'Healthcare systems and video streaming', tech: 'FastAPI, Hugging Face, Go/Pion, WebRTC, Next.js', year: 'May 2026 – July 2026' },
-  { id: 3, role: 'Automation Intern', company: 'Boss Machine Works', description: 'Mechanical automations', tech: '—', year: '—' },
-  { id: 4, role: 'Data Intern', company: 'HimGra DESCATUK', description: 'Silk apparel retail', tech: '—', year: '—' },
+  {
+    id: 3,
+    role: 'Software Developer Intern',
+    company: 'Ezyhelpers',
+    description: 'Backend reliability, earnings accuracy, and field-officer reporting',
+    tech: 'Flutter · Riverpod · Django/DRF · PostgreSQL · Docker',
+    year: 'October 2026 – Present',
+    highlights: [
+      'Caught a race condition in withdrawal approvals during a backend review and fixed it with a row-level lock inside a transaction; also flagged a stored-XSS vulnerability. Verified fixes on a local Docker database without touching production.',
+      'Fixed an earnings-accuracy bug so only completed jobs count as earned, while running jobs appear as locked.',
+      'Corrected field-officer login reports where authentication tokens were counted instead of login events and deactivated users remained listed; added regression tests with no migration.'
+    ]
+  },
+  {
+    id: 4,
+    role: 'Software Developer Intern',
+    company: 'Skinovation Sciences',
+    description: 'End-to-end CRM and operations platform',
+    tech: 'React · TypeScript · Django REST · PostgreSQL · Django Channels · Vercel · Railway',
+    year: 'November 2026 – Present',
+    highlights: [
+      'Built the client’s CRM and operations platform with a React/TypeScript frontend and Django REST API using JWT, Google OAuth, and role-based access.',
+      'Designed a 16-stage project pipeline with stage locking, delay tracking, and real-time task reminders over WebSockets with Django Channels.',
+      'Built requirement capture with Groq voice transcription, Drive uploads, branded Excel cost proposals, batch records, inventory, and invoicing.'
+    ]
+  },
   { id: 5, role: 'Data Tech Intern', company: 'Bintix', description: 'Business insights and research via waste', tech: '—', year: '—' },
 ];
 
@@ -256,11 +281,11 @@ const ExperienceSection = () => {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 md:gap-8 ml-12 md:ml-0 flex-shrink-0">
+                  <div className="flex flex-wrap items-center gap-4 md:gap-8 ml-12 md:ml-0 md:flex-shrink-0">
                     <span className="text-xs text-muted-foreground hidden md:block max-w-[180px]">
                       {item.company} — {item.description}
                     </span>
-                    <span className="text-xs text-white font-bold font-mono px-2 py-1 whitespace-nowrap">
+                    <span className="text-xs text-white font-bold font-mono px-2 py-1 max-w-full md:max-w-[420px]">
                       {item.tech}
                     </span>
                     <span className="text-sm text-muted-foreground font-mono whitespace-nowrap">
@@ -279,6 +304,16 @@ const ExperienceSection = () => {
                     )}
                   </div>
                 </div>
+                {item.highlights && (
+                  <ul className="mt-5 ml-12 md:ml-16 max-w-4xl space-y-3">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight} className="flex items-start gap-3 text-sm text-muted-foreground">
+                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary/70" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
