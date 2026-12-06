@@ -75,7 +75,19 @@ const workItems: WorkItem[] = [
       'Built requirement capture with Groq voice transcription, Drive uploads, branded Excel cost proposals, batch records, inventory, and invoicing.'
     ]
   },
-  { id: 5, role: 'Data Tech Intern', company: 'Bintix', description: 'Business insights and research via waste', tech: '—', year: '—' },
+  {
+    id: 5,
+    role: 'Automation & Data Intern',
+    company: 'Bintix',
+    description: 'Support triage automation and operational data routing',
+    tech: 'Python 3.10+ · FastAPI · LangGraph · Gemini API · MySQL · Pydantic · Docker',
+    year: 'June 2026 – August 2026',
+    highlights: [
+      'Built a multi-stage support triage system as a LangGraph state machine on FastAPI, using lightweight intent classifiers to route tickets and cut LLM token usage.',
+      'Implemented deterministic routing with a ≥ 0.75 confidence threshold and tie-breaking nodes; automatically escalated inactive accounts (≥ 60 days) or missing records to a human.',
+      'Kept the LLM away from SQL: isolated database services ran parameterized MySQL queries across 10+ operational buckets, with explicit session context managers to prevent connection pool exhaustion.'
+    ]
+  },
 ];
 
 
