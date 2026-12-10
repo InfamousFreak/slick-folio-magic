@@ -1,21 +1,70 @@
 import { useRef, useEffect, useState } from 'react';
-import { Building2, MapPin, Calendar, TrendingUp, ExternalLink } from 'lucide-react';
+import { Building2, MapPin, Calendar, TrendingUp } from 'lucide-react';
 
 interface Experience {
   company: string;
   role: string;
-  location: string;
   period: string;
-  achievements: string[];
+  current?: boolean;
+  location?: string;
+  description?: string;
+  achievements?: string[];
   technologies: string[];
 }
 
+// Newest first
 const experiences: Experience[] = [
   {
+    company: 'Skinovation Sciences',
+    role: 'Software Developer Intern',
+    period: 'Nov 2026 – Present',
+    current: true,
+    description: 'End-to-end CRM and operations platform',
+    achievements: [
+      'Built the client’s CRM and operations platform with a React/TypeScript frontend and Django REST API using JWT, Google OAuth, and role-based access.',
+      'Designed a 16-stage project pipeline with stage locking, delay tracking, and real-time task reminders over WebSockets with Django Channels.',
+      'Built requirement capture with Groq voice transcription, Drive uploads, branded Excel cost proposals, batch records, inventory, and invoicing.'
+    ],
+    technologies: ['React', 'TypeScript', 'Django REST', 'PostgreSQL', 'Django Channels', 'Vercel', 'Railway']
+  },
+  {
+    company: 'Ezyhelpers',
+    role: 'Software Developer Intern',
+    period: 'Oct 2026 – Present',
+    current: true,
+    description: 'Backend reliability, earnings accuracy, and field-officer reporting',
+    achievements: [
+      'Caught a race condition in withdrawal approvals during a backend review and fixed it with a row-level lock inside a transaction; also flagged a stored-XSS vulnerability. Verified fixes on a local Docker database without touching production.',
+      'Fixed an earnings-accuracy bug so only completed jobs count as earned, while running jobs appear as locked.',
+      'Corrected field-officer login reports where authentication tokens were counted instead of login events and deactivated users remained listed; added regression tests with no migration.'
+    ],
+    technologies: ['Flutter', 'Riverpod', 'Django/DRF', 'PostgreSQL', 'Docker']
+  },
+  {
+    company: 'Bintix',
+    role: 'Automation & Data Intern',
+    period: 'Jun 2026 – Aug 2026',
+    description: 'Support triage automation and operational data routing',
+    achievements: [
+      'Built a multi-stage support triage system as a LangGraph state machine on FastAPI, using lightweight intent classifiers to route tickets and cut LLM token usage.',
+      'Implemented deterministic routing with a ≥ 0.75 confidence threshold and tie-breaking nodes; automatically escalated inactive accounts (≥ 60 days) or missing records to a human.',
+      'Kept the LLM away from SQL: isolated database services ran parameterized MySQL queries across 10+ operational buckets, with explicit session context managers to prevent connection pool exhaustion.'
+    ],
+    technologies: ['Python 3.10+', 'FastAPI', 'LangGraph', 'Gemini API', 'MySQL', 'Pydantic', 'Docker']
+  },
+  {
+    company: 'Remote Physios',
+    role: 'Backend Intern',
+    period: 'May 2026 – Jul 2026',
+    description: 'Healthcare systems and video streaming',
+    technologies: ['FastAPI', 'Hugging Face', 'Go/Pion', 'WebRTC', 'Next.js']
+  },
+  {
     company: 'LogicBoots',
-    role: 'AI Development Intern',
+    role: 'FullStack/AI Intern',
+    period: 'Aug 2025 – Jan 2026',
     location: 'India',
-    period: '2025',
+    description: 'Building AI products in healthcare',
     achievements: [
       'Developed a Retrieval-Augmented Generation (RAG) system with a FastAPI backend and Next.js frontend, supporting persistent chat history.',
       'Implemented FAISS-based vector search with MongoDB Atlas for hybrid semantic retrieval, achieving sub-second query performance.',
@@ -23,79 +72,14 @@ const experiences: Experience[] = [
       'Containerized services with Docker and resolved deployment issues including SSL/TLS, CORS, and dependency conflicts.',
       'Deployed the system on cloud platforms with CI/CD pipelines enabling zero-downtime updates.'
     ],
-    technologies: [
-      'Python',
-      'FastAPI',
-      'Next.js',
-      'FAISS',
-      'MongoDB Atlas',
-      'Sentence Transformers',
-      'Docker'
-    ]
+    technologies: ['Python', 'FastAPI', 'Next.js', 'Flutter', 'FAISS', 'MongoDB Atlas', 'Postgres', 'Sentence Transformers', 'Docker']
   }
 ];
-
-interface WorkItem {
-  id: number;
-  role: string;
-  company: string;
-  description: string;
-  tech: string;
-  year: string;
-  url?: string;
-  highlights?: string[];
-}
-
-const workItems: WorkItem[] = [
-  { id: 1, role: 'FullStack/AI Intern', company: 'LogicBoots', description: 'Building AI products in healthcare', tech: 'FastAPI, Next.js, Flutter, Docker, Postgres', year: 'Aug 2025 – Jan 2026' },
-  { id: 2, role: 'Backend Intern', company: 'Remote Physios', description: 'Healthcare systems and video streaming', tech: 'FastAPI, Hugging Face, Go/Pion, WebRTC, Next.js', year: 'May 2026 – July 2026' },
-  {
-    id: 3,
-    role: 'Software Developer Intern',
-    company: 'Ezyhelpers',
-    description: 'Backend reliability, earnings accuracy, and field-officer reporting',
-    tech: 'Flutter · Riverpod · Django/DRF · PostgreSQL · Docker',
-    year: 'October 2026 – Present',
-    highlights: [
-      'Caught a race condition in withdrawal approvals during a backend review and fixed it with a row-level lock inside a transaction; also flagged a stored-XSS vulnerability. Verified fixes on a local Docker database without touching production.',
-      'Fixed an earnings-accuracy bug so only completed jobs count as earned, while running jobs appear as locked.',
-      'Corrected field-officer login reports where authentication tokens were counted instead of login events and deactivated users remained listed; added regression tests with no migration.'
-    ]
-  },
-  {
-    id: 4,
-    role: 'Software Developer Intern',
-    company: 'Skinovation Sciences',
-    description: 'End-to-end CRM and operations platform',
-    tech: 'React · TypeScript · Django REST · PostgreSQL · Django Channels · Vercel · Railway',
-    year: 'November 2026 – Present',
-    highlights: [
-      'Built the client’s CRM and operations platform with a React/TypeScript frontend and Django REST API using JWT, Google OAuth, and role-based access.',
-      'Designed a 16-stage project pipeline with stage locking, delay tracking, and real-time task reminders over WebSockets with Django Channels.',
-      'Built requirement capture with Groq voice transcription, Drive uploads, branded Excel cost proposals, batch records, inventory, and invoicing.'
-    ]
-  },
-  {
-    id: 5,
-    role: 'Automation & Data Intern',
-    company: 'Bintix',
-    description: 'Support triage automation and operational data routing',
-    tech: 'Python 3.10+ · FastAPI · LangGraph · Gemini API · MySQL · Pydantic · Docker',
-    year: 'June 2026 – August 2026',
-    highlights: [
-      'Built a multi-stage support triage system as a LangGraph state machine on FastAPI, using lightweight intent classifiers to route tickets and cut LLM token usage.',
-      'Implemented deterministic routing with a ≥ 0.75 confidence threshold and tie-breaking nodes; automatically escalated inactive accounts (≥ 60 days) or missing records to a human.',
-      'Kept the LLM away from SQL: isolated database services ran parameterized MySQL queries across 10+ operational buckets, with explicit session context managers to prevent connection pool exhaustion.'
-    ]
-  },
-];
-
 
 const ExperienceSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [visibleItems, setVisibleItems] = useState<number[]>([]);
-  const [visibleWork, setVisibleWork] = useState<number[]>([]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -133,25 +117,6 @@ const ExperienceSection = () => {
     return () => itemObserver.disconnect();
   }, []);
 
-  useEffect(() => {
-    const workObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = parseInt(entry.target.getAttribute('data-work-index') || '0');
-            setVisibleWork((prev) => [...new Set([...prev, index])]);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    const items = sectionRef.current?.querySelectorAll('[data-work-index]');
-    items?.forEach((item) => workObserver.observe(item));
-
-    return () => workObserver.disconnect();
-  }, []);
-
   return (
     <section
       ref={sectionRef}
@@ -180,8 +145,7 @@ const ExperienceSection = () => {
           {/* Timeline line */}
           <div className="absolute left-0 md:left-4 top-0 bottom-0 w-px bg-border" />
 
-          {/* Experience Items */}
-          <div className="space-y-8">
+          <div className="space-y-4">
             {experiences.map((exp, index) => (
               <div
                 key={exp.company}
@@ -190,142 +154,85 @@ const ExperienceSection = () => {
                     ? 'opacity-100 translate-x-0'
                     : 'opacity-0 -translate-x-8'
                   }`}
-                style={{ transitionDelay: `${index * 150}ms` }}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Timeline dot */}
-                <div className="absolute left-0 md:left-4 top-2 -translate-x-1/2 w-3 h-3 bg-primary rounded-full border-2 border-background" />
+                <div className="absolute left-0 md:left-4 top-6 -translate-x-1/2 w-3 h-3 bg-primary rounded-full border-2 border-background" />
+                {exp.current && (
+                  <div className="absolute left-0 md:left-4 top-6 -translate-x-1/2 w-3 h-3 bg-primary/30 rounded-full animate-ping" />
+                )}
 
-                {/* Timeline connector */}
-                <div className="absolute left-0 md:left-4 top-2 -translate-x-1/2 w-3 h-3 bg-primary/30 rounded-full animate-ping" />
-
-                {/* Card */}
-                <div className="border-l-2 border-primary/50 bg-transparent backdrop-blur-sm p-6 hover:border-primary transition-colors duration-300">
-                  {/* Header */}
-                  <div className="flex items-start gap-3 mb-4">
-                    <div className="w-8 h-8 border border-border bg-transparent flex items-center justify-center flex-shrink-0">
-                      <Building2 className="w-4 h-4 text-muted-foreground" />
+                {/* Card: compact by default, expands on hover/focus */}
+                <div
+                  tabIndex={0}
+                  className="group border-l-2 border-primary/50 border-y border-r border-y-border border-r-border bg-transparent backdrop-blur-sm px-6 py-4 hover:border-l-primary focus-visible:border-l-primary outline-none transition-colors duration-300"
+                >
+                  {/* Compact header: title, role, date */}
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 border border-border bg-transparent flex items-center justify-center flex-shrink-0">
+                        <Building2 className="w-4 h-4 text-muted-foreground" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold text-foreground leading-tight">{exp.company}</h3>
+                        <p className="text-sm text-muted-foreground">{exp.role}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-foreground">{exp.company}</h3>
-                      <p className="text-sm text-muted-foreground">{exp.role}</p>
-                    </div>
-                  </div>
-
-                  {/* Location & Period */}
-                  <div className="flex flex-wrap items-center gap-4 mb-4 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" />
-                      {exp.location}
-                    </span>
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1 text-sm text-muted-foreground font-mono whitespace-nowrap">
                       <Calendar className="w-3.5 h-3.5" />
                       {exp.period}
                     </span>
                   </div>
 
-                  {/* Key Achievements */}
-                  <div className="mb-4">
-                    <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-3">
-                      <TrendingUp className="w-4 h-4 text-primary" />
-                      Key Achievements
-                    </h4>
-                    <ul className="space-y-2">
-                      {exp.achievements.map((achievement, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                          <span>{achievement}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {/* Expandable details */}
+                  <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out">
+                    <div className="overflow-hidden">
+                      <div className="pt-4 mt-4 border-t border-border opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500">
+                        {exp.location && (
+                          <span className="flex items-center gap-1 mb-4 text-sm text-muted-foreground">
+                            <MapPin className="w-3.5 h-3.5" />
+                            {exp.location}
+                          </span>
+                        )}
 
-                  {/* Technologies */}
-                  <div>
-                    <h4 className="text-sm font-semibold text-foreground mb-3">Technologies Used</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {exp.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 text-xs font-mono border border-border bg-transparent hover:bg-white/10 hover:text-white transition-colors duration-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                        {exp.achievements ? (
+                          <div className="mb-4">
+                            <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-3">
+                              <TrendingUp className="w-4 h-4 text-primary" />
+                              Key Achievements
+                            </h4>
+                            <ul className="space-y-2">
+                              {exp.achievements.map((achievement) => (
+                                <li key={achievement} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                  <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
+                                  <span>{achievement}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : (
+                          exp.description && (
+                            <p className="mb-4 text-sm text-muted-foreground">{exp.description}</p>
+                          )
+                        )}
+
+                        <div>
+                          <h4 className="text-sm font-semibold text-foreground mb-3">Technologies Used</h4>
+                          <div className="flex flex-wrap gap-2">
+                            {exp.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="px-2.5 py-1 text-xs font-mono border border-border bg-transparent hover:bg-white/10 hover:text-white transition-colors duration-300"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Work Experience Listing — Featured Projects style */}
-        <div className="mt-24">
-          <div className="flex items-baseline gap-4 mb-12">
-            <h3 className="text-4xl md:text-6xl font-bold text-primary">Work Experience</h3>
-            <span className="text-sm text-muted-foreground font-mono">
-              ({String(workItems.length).padStart(2, '0')})
-            </span>
-          </div>
-
-          <div className="space-y-0">
-            {workItems.map((item, index) => (
-              <div
-                key={item.id}
-                data-work-index={index}
-                className={`group border-t border-border py-8 transition-all duration-700 ease-out ${visibleWork.includes(index)
-                    ? 'opacity-100 translate-x-0'
-                    : 'opacity-0 -translate-x-8'
-                  }`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div className="flex items-start md:items-center gap-4 md:gap-8 flex-1">
-                    <span className="text-sm text-muted-foreground font-mono w-8 pt-1 md:pt-0">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div className="flex-1">
-                      <h4 className="text-2xl md:text-4xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
-                        {item.role}
-                      </h4>
-                      <p className="text-sm text-muted-foreground mt-1 md:hidden">
-                        {item.company} — {item.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4 md:gap-8 ml-12 md:ml-0 md:flex-shrink-0">
-                    <span className="text-xs text-muted-foreground hidden md:block max-w-[180px]">
-                      {item.company} — {item.description}
-                    </span>
-                    <span className="text-xs text-white font-bold font-mono px-2 py-1 max-w-full md:max-w-[420px]">
-                      {item.tech}
-                    </span>
-                    <span className="text-sm text-muted-foreground font-mono whitespace-nowrap">
-                      {item.year}
-                    </span>
-                    {item.url && (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-white/10 transition-all duration-300"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        <span className="text-xs font-mono hidden md:inline">Visit</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-                {item.highlights && (
-                  <ul className="mt-5 ml-12 md:ml-16 max-w-4xl space-y-3">
-                    {item.highlights.map((highlight) => (
-                      <li key={highlight} className="flex items-start gap-3 text-sm text-muted-foreground">
-                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary/70" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
             ))}
           </div>

@@ -15,13 +15,21 @@ interface Project {
 
 const projects: Project[] = [
   {
+    id: 6,
+    title: 'Real-Time Voice Transcription Platform',
+    tech: 'Python, FastAPI, LiveKit, faster-whisper, WebSockets, Redis, Docker, SQLite',
+    description: 'Real-time speech-to-text over LiveKit audio rooms with sub-200ms chunk transcription, API-key auth, Redis rate limiting and live monitoring',
+    year: '2026',
+    sourceUrl: 'https://github.com/InfamousFreak/tts-sdk',
+  },
+  {
     id: 4,
     title: 'Research Monitor : Live ArXiv Intelligence Engine',
     tech: 'Go, Gemma 4B, Ollama, Nomic Embeddings, Vector Search, Goroutines',
     description: 'Engineered a concurrent ArXiv ingestion system in Go using goroutines and bounded worker pools to fetch, parse, and score research papers across multiple category targets in parallel.',
     year: '2025',
     sourceUrl: 'https://github.com/InfamousFreak/resmon',
-    liveUrl: 'https://resmon.vercel.app/',
+    liveUrl: 'https://resmon-74i40n2oe-smarak-choudhurys-projects.vercel.app/',
   },
   {
     id: 2,
@@ -49,15 +57,6 @@ const projects: Project[] = [
     year: '2025',
     sourceUrl: 'https://github.com/InfamousFreak/icuserver',
     liveUrl: 'https://icu-control.vercel.app/',
-  },
-  {
-    id: 5,
-    title: 'Foodium – Food Delivery Platform',
-    tech: 'Go Fiber, PostgreSQL, JWT, Docker',
-    description: 'Backend system for authentication, orders, and real-time cart management',
-    year: '2024',
-    sourceUrl: 'https://github.com/InfamousFreak/Tech-Task-24',
-    liveUrl: 'https://tech-task-24-1.onrender.com',
   },
 ];
 
@@ -93,10 +92,10 @@ const WorkSection = () => {
     >
       {/* Background interactive element removed */}
 
-      <div className="max-w-6xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex items-baseline gap-4 mb-16">
           <h2 className="text-5xl md:text-7xl font-bold text-primary">Featured Projects</h2>
-          <span className="text-sm text-muted-foreground font-mono">(05)</span>
+          <span className="text-sm text-muted-foreground font-mono">({String(projects.length).padStart(2, '0')})</span>
         </div>
 
         <div className="space-y-0">
@@ -110,13 +109,13 @@ const WorkSection = () => {
                 }`}
               style={{ '--transition-delay': `${index * 100}ms` } as React.CSSProperties}
             >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex flex-col gap-4">
                 <div className="flex items-start md:items-center gap-4 md:gap-8 flex-1">
                   <span className="text-sm text-muted-foreground font-mono w-8 pt-1 md:pt-0">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="flex-1">
-                    <h3 className="text-2xl md:text-4xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
+                    <h3 className="text-xl md:text-3xl font-semibold md:whitespace-nowrap text-foreground group-hover:text-primary transition-colors duration-300">
                       {project.title}
                     </h3>
                     <p className="text-sm text-muted-foreground mt-1 md:hidden">
@@ -124,42 +123,42 @@ const WorkSection = () => {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 md:gap-8 ml-12 md:ml-0">
-                  <span className="text-xs text-muted-foreground hidden md:block max-w-[200px]">
+                <div className="grid grid-cols-2 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.4fr)_5rem_10rem_10rem] items-center gap-4 md:gap-8 ml-12 md:ml-16">
+                  <span className="hidden md:block text-xs text-muted-foreground">
                     {project.description}
                   </span>
-                  <span className="text-xs text-white font-bold font-mono px-2 py-1">
+                  <span className="col-span-2 md:col-span-1 text-xs text-white font-bold font-mono">
                     {project.tech}
                   </span>
                   <span className="text-sm text-muted-foreground font-mono">
                     {project.year}
                   </span>
-                  <span>
+                  <div>
                     {project.sourceUrl && (
                       <a
                         href={project.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-white/10 transition-all duration-300"
+                        className="flex w-full items-center justify-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-white/10 transition-all duration-300"
                       >
                         <Github className="w-4 h-4" />
                         <span className="text-xs font-mono hidden md:inline">View Source</span>
                       </a>
                     )}
-                  </span>
-                  <span>
+                  </div>
+                  <div>
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-white/10 transition-all duration-300"
+                        className="flex w-full items-center justify-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-white/10 transition-all duration-300"
                       >
                         <ExternalLink className="w-4 h-4" />
                         <span className="text-xs font-mono hidden md:inline">Live Demo</span>
                       </a>
                     )}
-                  </span>
+                  </div>
                 </div>
               </div>
             </div>

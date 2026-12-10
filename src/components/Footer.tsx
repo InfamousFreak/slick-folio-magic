@@ -31,7 +31,7 @@ const Footer = () => {
               {[
                 { name: 'GitHub', url: 'https://github.com/InfamousFreak/' },
                 { name: 'LinkedIn', url: 'https://www.linkedin.com/in/smarak-choudhury-423b39280/' },
-                { name: 'Twitter', url: '#' },
+                { name: 'Twitter', url: 'https://x.com/ChoudhurySmarak' },
                 { name: 'Resume', url: 'https://drive.google.com/file/d/1HU-LTcGM5qGKgWa5Ji_eeemD1GgF5XQJ/view?usp=sharing'}
               ].map((link) => (
                 <a 
