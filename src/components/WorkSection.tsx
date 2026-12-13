@@ -127,7 +127,7 @@ const WorkSection = () => {
                   <span className="hidden md:block text-xs text-muted-foreground">
                     {project.description}
                   </span>
-                  <span className="col-span-2 md:col-span-1 text-xs text-white font-bold font-mono">
+                  <span className="col-span-2 md:col-span-1 text-xs text-foreground font-bold font-mono">
                     {project.tech}
                   </span>
                   <span className="text-sm text-muted-foreground font-mono">
@@ -139,7 +139,7 @@ const WorkSection = () => {
                         href={project.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex w-full items-center justify-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-white/10 transition-all duration-300"
+                        className="flex w-full items-center justify-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-foreground/10 transition-all duration-300"
                       >
                         <Github className="w-4 h-4" />
                         <span className="text-xs font-mono hidden md:inline">View Source</span>
@@ -152,7 +152,7 @@ const WorkSection = () => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex w-full items-center justify-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-white/10 transition-all duration-300"
+                        className="flex w-full items-center justify-center gap-2 px-3 py-2 border border-border bg-transparent hover:bg-foreground/10 transition-all duration-300"
                       >
                         <ExternalLink className="w-4 h-4" />
                         <span className="text-xs font-mono hidden md:inline">Live Demo</span>

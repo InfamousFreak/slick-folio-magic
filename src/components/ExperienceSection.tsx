@@ -57,6 +57,11 @@ const experiences: Experience[] = [
     role: 'Backend Intern',
     period: 'May 2026 – Jul 2026',
     description: 'Healthcare systems and video streaming',
+    achievements: [
+      'Built a WebRTC video conferencing room from scratch in Go/Pion with a custom SFU: video, voice and mute, with no third-party SDK.',
+      'Built a multi-language speech-to-text and text-to-speech platform using faster-whisper.',
+      'Built the FastAPI and Next.js integration layer for both tools.'
+    ],
     technologies: ['FastAPI', 'Hugging Face', 'Go/Pion', 'WebRTC', 'Next.js']
   },
   {
@@ -222,7 +227,7 @@ const ExperienceSection = () => {
                             {exp.technologies.map((tech) => (
                               <span
                                 key={tech}
-                                className="px-2.5 py-1 text-xs font-mono border border-border bg-transparent hover:bg-white/10 hover:text-white transition-colors duration-300"
+                                className="px-2.5 py-1 text-xs font-mono border border-border bg-transparent hover:bg-foreground/10 hover:text-foreground transition-colors duration-300"
                               >
                                 {tech}
                               </span>

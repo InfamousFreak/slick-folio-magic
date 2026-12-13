@@ -21,7 +21,6 @@ const Footer = () => {
               <a href="mailto:smkchoudhury@yahoo.com" className="block hover:text-foreground transition-colors">
                 smkchoudhury@yahoo.com
               </a>
-              <p>Open to opportunities</p>
             </div>
           </div>
 
@@ -48,10 +47,7 @@ const Footer = () => {
 
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Smarak Choudhury. Built with React & Tailwind.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Currently seeking new opportunities
+            © {new Date().getFullYear()} Smarak Choudhury
           </p>
         </div>
       </div>
