@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import InteractiveBlob from './InteractiveBlob';
-import { Linkedin, Github, Instagram, Code2, FileCode2 } from 'lucide-react';
+import { Linkedin, Github, Code2, FileCode2 } from 'lucide-react';
 import { Sun, Moon } from 'lucide-react'; 
 
 const socialLinks = [
+  { name: 'Resume', icon: FileCode2, url: 'https://drive.google.com/file/d/1HU-LTcGM5qGKgWa5Ji_eeemD1GgF5XQJ/view?usp=sharing' },
   { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/smarak-choudhury-423b39280/' },
   { name: 'GitHub', icon: Github, url: 'https://github.com/InfamousFreak' },
-  { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/akasmarak14/' },
   { name: 'LeetCode', icon: Code2, url: 'https://leetcode.com/u/csmarak141/' },
-  { name: 'Resume', icon: FileCode2, url: 'https://drive.google.com/file/d/1HU-LTcGM5qGKgWa5Ji_eeemD1GgF5XQJ/view?usp=sharing' },
 ];
 
 const HeroSection = () => {
@@ -24,16 +23,19 @@ const HeroSection = () => {
       <div className="relative z-10">
         {/* Tagline */}
         <p 
-          className={`text-sm md:text-base text-muted-foreground max-w-xs mt-8 transition-all duration-1000 ease-out ${
+          className={`text-sm md:text-base text-muted-foreground max-w-md mt-8 transition-all duration-1000 ease-out ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          Full-Stack Developer & Creative Technologist
+          Backend & AI engineer. Go, Python, FastAPI. RAG systems, real-time WebRTC, geospatial apps.
         </p>
 
         {/* Main Typography */}
         <div className="mt-12 md:mt-20">
-          <h1 className="text-[10vw] md:text-[10vw] font-bold font-sans leading-[0.85] tracking-tight text-primary">
+          <h1
+            className="text-[10vw] md:text-[10vw] font-bold leading-[0.85] tracking-tight text-primary"
+            style={{ fontFamily: "'Agrandir', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif" }}
+          >
             <span 
               className={`block transition-all duration-1000 delay-200 ease-out ${
                 isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
@@ -65,10 +67,14 @@ const HeroSection = () => {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 border border-border bg-transparent backdrop-blur-sm hover:bg-white/10 transition-all duration-300 group"
+                className={`flex items-center gap-2 px-4 py-2.5 border backdrop-blur-sm transition-all duration-300 group ${
+                  social.name === 'Resume'
+                    ? 'border-foreground bg-foreground text-primary-foreground font-semibold hover:bg-foreground/85'
+                    : 'border-border bg-transparent hover:bg-foreground/10'
+                }`}
               >
-                <Icon className="w-4 h-4 text-muted-foreground group-hover:text-accent-foreground transition-colors" />
-                <span className="text-sm text-foreground group-hover:text-accent-foreground transition-colors">
+                <Icon className={`w-4 h-4 transition-colors ${social.name === 'Resume' ? '' : 'text-muted-foreground group-hover:text-accent-foreground'}`} />
+                <span className={`text-sm transition-colors ${social.name === 'Resume' ? '' : 'text-foreground group-hover:text-accent-foreground'}`}>
                   {social.name}
                 </span>
               </a>
@@ -83,9 +89,6 @@ const HeroSection = () => {
           }`}
         >
           <div className="p-4 border border-border bg-transparent backdrop-blur-sm">
-            <p className="text-sm text-foreground leading-relaxed mb-3">
-              Actively looking for SDE / AI internships and roles. Let's connect and build something amazing together.
-            </p>
             <a 
               href="mailto:smkchoudhury@yahoo.com" 
               className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors group"

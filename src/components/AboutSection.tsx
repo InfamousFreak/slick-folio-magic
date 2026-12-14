@@ -1,22 +1,22 @@
 import { useRef, useEffect, useState } from 'react';
 import InteractiveBlob from './InteractiveBlob';
-import { Zap, Heart, BookOpen, GraduationCap } from 'lucide-react';
+import { Briefcase, Server, Rocket, GraduationCap } from 'lucide-react';
 
 const highlights = [
   {
-    icon: Zap,
-    title: 'Builder Mindset',
-    description: 'I enjoy turning vague ideas into concrete work, focusing on impact over perfection.'
+    icon: Briefcase,
+    title: '5 internships',
+    description: 'RAG, geospatial, real-time video, CRM, support automation.'
   },
   {
-    icon: Heart,
-    title: 'Problem-Driven Projects',
-    description: 'My projects are a humble effort to solve real problems rather than just showcase tech.'
+    icon: Server,
+    title: 'Backend-first',
+    description: 'Go and FastAPI services, Postgres, Docker.'
   },
   {
-    icon: BookOpen,
-    title: 'Relentless Learning',
-    description: 'I learn best by building. I constantly experiment with new tools and frameworks.'
+    icon: Rocket,
+    title: 'Ships to production',
+    description: 'CI/CD, zero-downtime deploys.'
   }
 ];
 
@@ -70,29 +70,15 @@ const AboutSection = () => {
         <div className="grid md:grid-cols-2 gap-16 items-start">
           {/* Left Column - Bio */}
           <div className="space-y-6">
-            <h3
-              className={`text-2xl md:text-3xl font-bold text-foreground leading-tight transition-all duration-1000 delay-200 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                }`}
-            >
-              One word which drives me - "Curiosity"
-            </h3>
-
             <div
               className={`space-y-4 text-muted-foreground leading-relaxed transition-all duration-1000 delay-300 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
             >
               <p>
-                I’m a full time Mechanical Engineering and part time CS student who enjoys building systems end-to-end, backend APIs
-                and databases from National Institute Of Technology, Durgapur. With a strong foundation in backend
-                development and applied machine learning, I focus on creating scalable, real-world
-                solutions rather than isolated demos.
+                I'm a Mechanical Engineering student at NIT Durgapur who builds backend systems end to end:
+                APIs, databases, ML pipelines and real-time infrastructure. I've shipped production software
+                across five internships. I also design the interfaces, with 1+ year of UI/UX and graphic design.
               </p>
-              <p>
-                Alongside engineering, I also work as a UI/UX and graphic designer with 1+ years of experience.
-                I enjoy designing clean, functional interfaces and visual systems, which helps me build products
-                where engineering and user experience are tightly aligned.
-              </p>
-
             </div>
 
             <div

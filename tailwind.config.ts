@@ -87,7 +87,7 @@ export default {
   		},
   		fontFamily: {
   			sans: [
-  				'Agrandir',
+  				'Inter',
   				'ui-sans-serif',
   				'system-ui',
   				'-apple-system',
